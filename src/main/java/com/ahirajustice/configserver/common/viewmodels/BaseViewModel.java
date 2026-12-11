@@ -11,6 +11,6 @@ public abstract class BaseViewModel {
 
     private long id;
     private LocalDateTime createdOn;
-    private LocalDateTime updatedOn;
+    private LocalDateTime lastModifiedOn;
 
 }

@@ -33,7 +33,6 @@ public class AuthorizationFilter extends GenericFilterBean {
     private final AuthDecodeService authDecodeService;
     private final UserRepository userRepository;
     private final MicroserviceRepository microserviceRepository;
-    private final AppProperties appProperties;
 
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain chain)
@@ -77,8 +76,6 @@ public class AuthorizationFilter extends GenericFilterBean {
                 return;
             }
 
-            AuthToken authToken = authDecodeService.decodeJwt(token);
-
             if (isSecretKeyAuthToken(token)) {
                 if (!microserviceExists(token)) {
                     writeErrorToResponse("Invalid secret key", response);
@@ -86,6 +83,8 @@ public class AuthorizationFilter extends GenericFilterBean {
                 }
             }
             else {
+                AuthToken authToken = authDecodeService.decodeJwt(token);
+
                 if (!userExists(authToken) || isExpired(authToken)) {
                     writeErrorToResponse("Invalid or expired token", response);
                     return;
